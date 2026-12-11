@@ -7,6 +7,9 @@ name: publish-image
 on:
   push:
     branches: [main]
+    # GitHub ignores path filters on tag pushes, so every v* release gets an
+    # image tagged with its version (v1.2.3 -> :1.2.3 and :1.2).
+    tags: ['v*']
     paths:
       - Dockerfile
       - requirements.txt
@@ -48,6 +51,8 @@ jobs:
           tags: |
             type=raw,value=latest
             type=sha,format=short
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
 
       # linux/amd64 only: that is what Hugging Face Spaces and most cloud hosts
       # run. arm64 would need QEMU emulation for the torch install, which is far
