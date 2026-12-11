@@ -648,11 +648,18 @@ Outside a checkout the corpus and index go to `~/.cache/euactrag`, or wherever
 `EUACTRAG_DATA` points. `make dist` builds the sdist and wheel and checks them, and
 CI does the same on every push and installs the wheel on its own. It isn't on PyPI.
 
-Or pull the container:
+Or pull the container and open http://localhost:8501:
 
 ```bash
-docker run -p 8501:8501 ghcr.io/aghasalim/eu-ai-act-rag:latest
+docker run -p 8501:8501 -e GROQ_API_KEY=your_key_here ghcr.io/aghasalim/eu-ai-act-rag:latest
 ```
+
+Without a key it still runs and shows the retrieved passages, it just won't write
+prose answers. `-e LLM_PROVIDER=openai -e OPENAI_API_KEY=...` and the other providers in
+[`.env.example`](.env.example) work the same way. The image is `linux/amd64` only, so on
+Apple Silicon add `--platform linux/amd64` and expect it to be slower under emulation.
+Releases from now on are also tagged by version (`v1.2.3` is `:1.2.3` and `:1.2`), so you
+can pin one instead of `:latest`.
 
 `make docker` builds it locally. Image size and hosting notes are in
 [notes/METHODS.md](notes/METHODS.md#7-docker).
